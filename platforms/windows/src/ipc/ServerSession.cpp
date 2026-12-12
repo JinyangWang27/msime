@@ -259,6 +259,7 @@ KeyResult ServerSession::key(const FanyImeNamedpipeData &packet,
   // 韩文和注音只在列表打开时有候选，这时数字从中选择；越南文和藏文没有候选。其他情况下数字是文字，引擎作为字符收到时要么拼写它，要么让它结束组字。
   const bool selection_digit =
       digit_key >= '1' && digit_key <= '9' &&
+      !is_numpad_digit_key(packet.keycode) &&
       !(current.is_object() &&
         scheme::AlwaysInlinePreedit(static_cast<int>(current.value("scheme", 0u))) &&
         current.at("candidates").empty());
